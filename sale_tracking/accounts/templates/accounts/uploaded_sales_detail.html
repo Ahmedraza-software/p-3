@@ -1,0 +1,44 @@
+<div class="container mt-4">
+    <h3>Uploaded Sales</h3>
+
+    {% if top_verifier %}
+    <div class="alert alert-success">
+        Top Verifier: {{ top_verifier.verifier }} | Total Sales: {{ top_verifier.total_sale }}
+    </div>
+    {% endif %}
+
+    {% if top_bpo %}
+    <div class="alert alert-info">
+        Top Call Center (BPO): {{ top_bpo.call_center }} | Total Sales: {{ top_bpo.total_sale }}
+    </div>
+    {% endif %}
+
+    <table class="table table-bordered table-hover mt-3">
+        <thead>
+            <tr>
+                <th>Date Time</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Call Center</th>
+                <th>Disposition</th>
+                <th>Verifier</th>
+                <th>Compliance Manager</th>
+                <th>Sale</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in sales %}
+            <tr>
+                <td>{{ record.date_time }}</td>
+                <td>{{ record.phone }}</td>
+                <td>{{ record.email }}</td>
+                <td>{{ record.call_center }}</td>
+                <td>{{ record.disposition }}</td>
+                <td>{{ record.verifier }}</td>
+                <td>{{ record.compliance_manager }}</td>
+                <td>{{ record.sale }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

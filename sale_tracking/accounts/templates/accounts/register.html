@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM - Register</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #00c6ff, #ffb88c, #ffffff);
+      background-size: 300% 300%;
+      animation: gradientShift 8s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card-register {
+      width: 100%;
+      max-width: 460px;
+      border-radius: 18px;
+      padding: 25px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      color: #fff;
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .card-header h4 {
+      font-weight: 700;
+      font-size: 1.6rem;
+      background: linear-gradient(90deg, #00c6ff, #ffb88c, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glowText 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowText {
+      from { text-shadow: 0 0 10px rgba(0,198,255,0.6); }
+      to { text-shadow: 0 0 20px rgba(255,184,140,0.7); }
+    }
+
+    .form-control, .form-select {
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: #00c6ff;
+      box-shadow: 0 0 12px rgba(0,198,255,0.5);
+      background: rgba(255,255,255,0.25);
+      color: #fff;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      border: none;
+      border-radius: 12px;
+      padding: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(0,198,255,0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255,184,140,0.6), 0 6px 20px rgba(0,198,255,0.6);
+    }
+
+    .alert, .text-danger {
+      font-size: 0.9rem;
+      color: #ffdddd;
+    }
+
+    a {
+      color: #00c6ff;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    a:hover {
+      color: #ffb88c;
+      text-shadow: 0 0 6px rgba(255,184,140,0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="card card-register">
+    <div class="card-header">
+      <h4>Create Account</h4>
+    </div>
+    <div class="card-body">
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label>Username</label>
+          <input type="text" name="username" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label>Email</label>
+          <input type="email" name="email" class="form-control">
+        </div>
+        <div class="mb-3">
+          <label>Password</label>
+          <input type="password" name="password" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label>Role</label>
+          <select name="role" class="form-select">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <button class="btn btn-primary w-100">Register</button>
+      </form>
+      <p class="text-danger mt-2">{{ msg }}</p>
+      <p class="mt-3 text-center">Already have an account? <a href="{% url 'login_page' %}">Login</a></p>
+    </div>
+  </div>
+</body>
+</html>

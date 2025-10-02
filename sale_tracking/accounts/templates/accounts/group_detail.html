@@ -1,0 +1,19 @@
+<h2>{{ group.name }} Sales Records</h2>
+<table>
+  <tr>
+    <th>User</th><th>Phone</th><th>Sale</th><th>Date</th>
+  </tr>
+  {% for sale in sales %}
+  <tr>
+    <td>{{ sale.user.username if sale.user else "N/A" }}</td>
+    <td>{{ sale.phone }}</td>
+    <td>{{ sale.sale }}</td>
+    <td>{{ sale.date_time }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <input type="file" name="excel_file" accept=".csv,.xls,.xlsx">
+  <button type="submit">Upload CSV</button>
+</form>
